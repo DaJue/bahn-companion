@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from 'react'
 import { ChevronDown, ChevronRight, ExternalLink, Footprints, MapPinned, RefreshCw, Save, TrainFront, Trash2 } from 'lucide-react'
 import { Delay, Empty, ErrorMessage, MapButton, Route } from './ui.jsx'
 import { JourneyMaps } from './Maps.jsx'
+import { TrainInsights } from './TrainInsights.jsx'
 import { External } from './External.jsx'
 import { displayDate, displayTime, endpoints, rail } from './model.js'
 
@@ -120,7 +121,7 @@ function Rotation({ leg, date, demo }) {
   </>
 }
 
-function CirculationTab({ journey }) {
+function TrainLegTab({ journey, View, settingsVersion, onSettings }) {
   const trains = journey.legs.filter(leg => leg.mode === 'train')
   const [index, setIndex] = useState(0)
   if (!trains.length) return <Empty title="此行程没有可查询的列车" />
@@ -131,13 +132,14 @@ function CirculationTab({ journey }) {
         {trains.map((leg, ix) => <option key={ix} value={ix}>{leg.train} · {leg.stops[0].name}</option>)}
       </select>
     </label>
-    <Rotation key={index + active.train} leg={active} date={journey.date} demo={journey.demo} />
+    <View key={index + ':' + settingsVersion + ':' + active.train + ':' + (active.serviceDay ?? journey.date)}
+      leg={active} date={journey.date} demo={journey.demo} onSettings={onSettings} />
   </div>
 }
 
-const tabItems = [['details', '行程详情'], ['rotation', '列车前序 / 后续'], ['maps', '车站平面图']]
+const tabItems = [['details', '行程详情'], ['insights', '车辆与延误'], ['rotation', '列车前序 / 后续'], ['maps', '车站平面图']]
 
-export function JourneyPanel({ journey, onRefresh, onDelete, onSave, busy, error, saved = false }) {
+export function JourneyPanel({ journey, onRefresh, onDelete, onSave, onSettings, settingsVersion, busy, error, saved = false }) {
   const [tab, setTab] = useState('details')
   const [station, setStation] = useState(null)
   const [first, last] = endpoints(journey)
@@ -171,7 +173,8 @@ export function JourneyPanel({ journey, onRefresh, onDelete, onSave, busy, error
         <Leg leg={leg} onMap={openMap} />
       </Fragment>)}
     </div>}
-    {tab === 'rotation' && <CirculationTab journey={journey} />}
+    {tab === 'rotation' && <TrainLegTab journey={journey} View={Rotation} settingsVersion={settingsVersion} />}
+    {tab === 'insights' && <TrainLegTab journey={journey} View={TrainInsights} settingsVersion={settingsVersion} onSettings={onSettings} />}
     {tab === 'maps' && <JourneyMaps stations={stations} selected={station} onSelect={setStation} />}
     <footer className="panel-footer">
       <span>德国时间 · Europe/Berlin</span>

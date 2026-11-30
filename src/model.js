@@ -76,7 +76,7 @@ export function setSources(sources) {
 }
 
 export function rail(action, payload = {}) {
-  const settings = ['search', 'refresh', 'rotation'].includes(action) ? getSources() : undefined
+  const settings = ['search', 'refresh', 'rotation', 'insights'].includes(action) ? getSources() : undefined
   const request = { action, ...payload, settings }
   const data = Capacitor.isNativePlatform()
     ? import('../server/api.mjs').then(({ handleRequest }) => handleRequest(request))

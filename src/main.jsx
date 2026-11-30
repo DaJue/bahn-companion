@@ -105,7 +105,7 @@ function ImportDialog({ onClose, onImport, shared }) {
   </dialog>
 }
 
-function TrainPage({ onSave, trips, onRefresh, busy, refreshError }) {
+function TrainPage({ onSave, trips, onRefresh, onSettings, settingsVersion, busy, refreshError }) {
   const [train, setTrain] = useState('')
   const [date, setDate] = useState(today)
   const [searchState, setSearchState] = useState({})
@@ -147,7 +147,8 @@ function TrainPage({ onSave, trips, onRefresh, busy, refreshError }) {
       </div> : <Empty title="未找到该日期的车次">请核对车次和日期。对于区域列车，可以尝试输入完整车次号。</Empty>)}
     </section>
     {active && <JourneyPanel key={active.id} journey={active} busy={busy === active.id} error={refreshError.id === active.id ? refreshError.message : ''}
-      onRefresh={() => onRefresh(active, setSelected)} onSave={() => onSave(active)} saved={trips.some(trip => trip.id === active.id)} />}
+      onRefresh={() => onRefresh(active, setSelected)} onSave={() => onSave(active)} saved={trips.some(trip => trip.id === active.id)}
+      onSettings={onSettings} settingsVersion={settingsVersion} />}
   </>
 }
 
@@ -239,6 +240,10 @@ function App() {
     })
     return () => { void subscription.then(listener => listener.remove()).catch(() => {}) }
   }, [])
+
+  function openSettings() {
+    setSettingsOpen(true)
+  }
 
   function closeImport() {
     setImportOpen(false)
@@ -358,23 +363,25 @@ function App() {
             <button className="import-tile" onClick={() => setImportOpen(true)}><Upload size={23} />从 DB Navigator 导入</button>
             {catalog.native && <TripNotificationsToggle catalog={catalog} onChange={changeNotifications} />}
           </aside>
-          {trip ? <JourneyPanel key={trip.id + settingsVersion} journey={trip} busy={busy === trip.id}
+          {trip ? <JourneyPanel key={trip.id} journey={trip} busy={busy === trip.id}
+            onSettings={openSettings} settingsVersion={settingsVersion}
             error={refreshError.id === trip.id ? refreshError.message : ''} onRefresh={() => refresh(trip)}
             onDelete={() => removeTrip(trip.id)} />
             : <section className="panel"><Empty icon={CalendarDays} title="还没有保存的行程">导入 DB Navigator 行程，或在车次查询中保存列车。</Empty></section>}
         </div>
       </>}
-      <div hidden={page !== 'train'}><TrainPage key={settingsVersion} trips={trips} onSave={item => { void saveTrips([item], false).catch(failure => setNotice(failure.message)) }}
+      <div hidden={page !== 'train'}><TrainPage trips={trips} onSettings={openSettings} settingsVersion={settingsVersion} onSave={item => { void saveTrips([item], false).catch(failure => setNotice(failure.message)) }}
         onRefresh={refresh} busy={busy} refreshError={refreshError} /></div>
       {page === 'maps' && <MapsPage />}
       <footer className="app-footer">
-        <button className="text-button" onClick={() => setSettingsOpen(true)}><Settings size={16} />数据源设置</button>
+        <button className="text-button" onClick={openSettings}><Settings size={16} />数据源设置</button>
       </footer>
     </main>
     {importOpen && <ImportDialog key={shared?.version ?? 'manual'} shared={shared} onClose={closeImport} onImport={items => saveTrips(items, true)} />}
     {deleteAllOpen && <DeleteAllDialog count={trips.length} onClose={() => setDeleteAllOpen(false)} onConfirm={removeAllTrips} />}
-    {settingsOpen && <SourceSettings onClose={() => {
+    {settingsOpen && <SourceSettings onClose={saved => {
       setSettingsOpen(false)
+      if (saved !== true) return
       setSettingsVersion(value => value + 1)
       void catalog.syncSources().catch(failure => setNotice(failure.message))
     }} />}

@@ -152,15 +152,26 @@ export async function risSearch(train, date, settings) {
   }))).filter(Boolean)
 }
 
+function boardRuns(train, boardKey, suffix) {
+  const path = encodeURIComponent(train.replaceAll(' ', '_')) + '/runs' + suffix
+  return request('https://developer.bahnhoftafel.de/v1/trains/' + path, {
+    headers: { Authorization: 'Bearer ' + boardKey },
+  })
+}
+
 export async function liveRun(train, date, settings) {
   if (!settings.boardKey) return null
-  const endpoint = 'https://developer.bahnhoftafel.de/v1/trains/' + encodeURIComponent(train.replaceAll(' ', '_')) + '/runs/' + encodeURIComponent(date)
   try {
-    return await request(endpoint, { headers: { Authorization: 'Bearer ' + settings.boardKey } })
+    return await boardRuns(train, settings.boardKey, '/' + encodeURIComponent(date))
   } catch (error) {
     if (error.status === 404) return null
     throw error
   }
+}
+
+export function archivedRuns(train, from, through, settings) {
+  const range = '?from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(through) + '&limit=30'
+  return boardRuns(train, settings.boardKey, range)
 }
 
 export function normalizeRun(raw) {

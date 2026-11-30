@@ -143,6 +143,36 @@ nav button:hover { color: var(--green); }
 .empty svg { width: 28px; height: 28px; color: var(--green); }
 .empty p { color: var(--muted); line-height: 1.5; max-width: 38ch; }
 .rotation-content, .map-content { padding: 22px 0; }
+.insights { display: grid; gap: 22px; }
+.insights h3, .insights-empty h3 { font-size: 1.1rem; }
+.insights-empty { display: grid; gap: 12px; justify-items: start; padding: 9px 0; }
+.insights-empty p { color: var(--muted); line-height: 1.5; }
+.insights-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; margin-bottom: 10px; }
+.insights-heading > span { color: var(--muted); font-size: .85rem; }
+.vehicle-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+.vehicle-cards li { display: grid; gap: 7px; min-width: 0; padding: 11px; border: 1px solid var(--border); border-radius: 10px; background: #f9fbf8; }
+.vehicle-title, .vehicle-meta, .vehicle-links { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; overflow-wrap: anywhere; }
+.vehicle-meta, .vehicle-cards p, .vehicle-links { font-size: .83rem; color: var(--muted); line-height: 1.4; }
+.vehicle-meta:empty, .vehicle-links:empty { display: none; }
+.period-selector { margin: 0; }
+.delay-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 6px; margin: 0; }
+.delay-summary div { padding: 9px; border-radius: 8px; background: #f2f6f0; }
+.delay-summary dt { color: var(--muted); font-size: .8rem; }
+.delay-summary dd { color: var(--green-dark); margin: 4px 0 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.history-bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 56px; align-items: end; margin-top: 12px; border-bottom: 1px solid var(--border); }
+.history-bars span { display: block; height: 3px; border-radius: 2px 2px 0 0; background: #477e55; }
+.history-bars .late { background: #bd681f; }
+.history-bars .cancelled { background: #9e3a31; height: 9px; }
+.history-bars .missing, .history-bars .unmeasured { background: #c1cbc0; }
+.history-details { margin-top: 9px; font-size: .87rem; }
+.history-details summary { padding-block: 8px; color: var(--green); font-weight: 700; cursor: pointer; }
+.history-table { max-height: 265px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.history-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.history-table th, .history-table td { padding: 6px 8px; vertical-align: top; border-bottom: 1px solid var(--border); }
+.history-table thead th { position: sticky; top: 0; background: #f4f7f3; }
+.history-table tbody th { font-weight: 600; white-space: nowrap; }
+.history-table .badge { margin: 0 3px 3px 0; }
+.history-table small { display: inline-block; color: var(--muted); }
 .inline-label { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .inline-label select { max-width: 100%; }
 .circulation { display: grid; gap: 7px; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
@@ -227,7 +257,7 @@ nav button:hover { color: var(--green); }
   .panel-top { min-height: 0; flex-wrap: wrap; }
   .panel-title h2 { font-size: 27px; }
   .panel-actions { margin: 0; }
-  .tabs { margin-top: 11px; }
+  .tabs { margin-top: 11px; flex-wrap: wrap; }
   .tabs button { padding: 9px 8px 12px; font-size: 13px; }
   .timeline { padding-block: 12px; }
   .event-row { grid-template-columns: 17px minmax(44px, 1fr) minmax(65px, 1.2fr) minmax(42px, .65fr) max-content; gap: 7px; min-height: 77px; }

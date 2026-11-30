@@ -12,7 +12,7 @@ export function SourceSettings({ onClose }) {
     event.preventDefault()
     const next = Object.fromEntries(Object.entries(sources).map(([key, value]) => [key, value.trim()]))
     setSources(next)
-    onClose()
+    onClose(true)
   }
 
   return <dialog ref={dialog} className="import-dialog" aria-labelledby="source-title"
@@ -29,10 +29,11 @@ export function SourceSettings({ onClose }) {
         <label className="field"><span>DB API Key</span>
           <input maxLength={250} type="password" autoComplete="off" value={sources.dbKey ?? ''} onChange={event => update({ ...sources, dbKey: event.target.value })} /></label>
         <External href="https://developers.deutschebahn.com/db-api-marketplace/apis/product/ris-journeys-netz" className="text-button">DB RIS::Journeys</External>
-        <h3>同车组前序与后续</h3>
+        <h3>车辆编组、周转与往期延误</h3>
         <label className="field"><span>Bahnhoftafel API Key</span>
           <input maxLength={250} type="password" autoComplete="off" value={sources.boardKey ?? ''} onChange={event => update({ ...sources, boardKey: event.target.value })} /></label>
-        <External href="https://developer.bahnhoftafel.de/" className="text-button">Bahnhoftafel 开发者网站</External>
+        <p className="field-help">使用你自己的免费密钥，启用车底、机车和近 7 / 30 天延误统计。</p>
+        <External href="https://developer.bahnhoftafel.de/" className="text-button">获取 Bahnhoftafel 免费密钥</External>
         <button className="button primary full">保存设置</button>
       </form>
     </div>

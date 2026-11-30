@@ -3,6 +3,7 @@ import { bahnHosts, dbShare, reconstructDb, liveRun, normalizeRun, normalizeRota
 import { queryTimetable, stationsFromTimetable } from './gtfs.mjs'
 import { request } from './http.mjs'
 import { publicRun } from './public-runs.mjs'
+import { trainInsights } from './train-insights.mjs'
 import { fold, resolveStation, stationMatches } from './stations.mjs'
 import { berlinDay, serviceDate } from './time.mjs'
 import { legStart, makeTrip, sectionOf, trainName } from './rail-model.mjs'
@@ -169,6 +170,7 @@ export async function handleRequest(input = {}) {
       case 'import': return { data: await importTrip(input) }
       case 'refresh': return { data: await refreshed(input.trip, settings) }
       case 'rotation': return { data: await rotation(input.train, input.date, settings) }
+      case 'insights': return { data: await trainInsights(input.train, input.date, settings) }
       case 'stations': return { data: await stations(params) }
       case 'map': return { data: await resolveStation({
         name: cleanText(input.station?.name, 130), eva: cleanText(input.station?.eva, 12), id: cleanText(input.station?.id, 9),
