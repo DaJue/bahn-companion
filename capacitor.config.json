@@ -1,0 +1,6 @@
+{
+  "appId": "app.bahncompanion.mobile",
+  "appName": "轨途",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
